@@ -1,0 +1,24 @@
+.ff-boton-bolsa{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:#2B1E24}
+.ff-contador{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#C93279;color:#fff;font:500 11px/18px Jost,sans-serif;text-align:center}
+.ff-bolsa{position:fixed;inset:0;z-index:80;pointer-events:none}
+.ff-bolsa-fondo{position:absolute;inset:0;background:rgba(43,30,36,.35);opacity:0;transition:opacity .2s}
+.ff-bolsa aside{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:#FCF7F3 url(/img/papel-claro.jpg);box-shadow:-10px 0 30px rgba(60,20,40,.2);transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;font:15px/1.5 Jost,sans-serif;color:#2B1E24}
+.ff-bolsa.abierta{pointer-events:auto}.ff-bolsa.abierta .ff-bolsa-fondo{opacity:1}.ff-bolsa.abierta aside{transform:none}
+.ff-bolsa header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
+.ff-bolsa h2{margin:0;font:500 30px/1.1 'Bodoni Moda',serif;color:#C93279}
+.ff-bolsa header button{width:44px;height:44px;font-size:30px;line-height:1}
+.ff-bolsa-lista{flex:1;overflow:auto;padding:4px 20px}
+.ff-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #F6C6D9}
+.ff-item img{width:72px;height:90px;object-fit:cover;background:#fff;padding:4px;box-shadow:0 3px 10px rgba(60,20,40,.12)}
+.ff-item a{font:500 17px/1.2 'Bodoni Moda',serif;display:block}
+.ff-item span{font-size:13px;color:#5E4B55}
+.ff-cant{display:flex;align-items:center;gap:6px;margin-top:6px}
+.ff-cant button{width:32px;height:32px;border:1px solid #F6C6D9;border-radius:999px;background:#fff;font-size:16px}
+.ff-cant b{min-width:20px;text-align:center;font-weight:500}
+.ff-cant .ff-quitar{width:auto;border:0;background:none;font-size:13px;color:#C93279;text-decoration:underline;margin-left:8px}
+.ff-bolsa footer{padding:16px 20px 22px;border-top:1px solid #F6C6D9}
+.ff-nota{margin:0 0 10px;font:22px/1.1 Caveat,cursive;color:#C93279}
+.ff-sub{display:flex;justify-content:space-between;font-size:16px;margin-bottom:12px}
+.ff-pagar{display:block;text-align:center;background:#C93279;color:#fff!important;padding:16px;border-radius:999px;font-weight:500;box-shadow:0 4px 0 #8E2A5A}
+.ff-medios{margin:10px 0 0;text-align:center;font-size:12px;color:#5E4B55}
+.ff-vacia{text-align:center;margin-top:40px;color:#5E4B55}.ff-vacia a{color:#C93279;text-decoration:underline}
