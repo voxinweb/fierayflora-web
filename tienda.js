@@ -112,8 +112,9 @@
     document.dispatchEvent(new CustomEvent('ff-tienda-activa'));
   }
   function iniciar() {
-    if (prueba) return activar();
-    fetch('/api/config', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (c) { if (c.abierta) activar(); }).catch(function () {});
+    // La bolsa está siempre activa: se compra solo por aquí
+    T.config = fetch('/api/config', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    activar();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
