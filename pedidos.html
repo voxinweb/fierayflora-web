@@ -72,18 +72,26 @@ html{scroll-behavior:smooth}
 <section style="max-width:1200px;margin:0 auto;padding:16px 40px 90px">
 <h1 style="margin:0 0 16px;font-family:'Bodoni Moda',serif;font-weight:500;font-size:44px;color:#C93279">Pedidos</h1>
 <form id="p-form" style="display:flex;gap:10px;max-width:460px"><input id="p-clave" type="password" placeholder="Clave" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #F6C6D9;border-radius:8px;background:#fff;font:15px Jost,sans-serif;color:#2B1E24"><button style="background:#C93279;color:#fff;padding:0 22px;border-radius:999px">Ver</button></form>
-<p id="p-msg" style="color:#5E4B55;font-size:14px"></p><div id="p-lista"></div></section>
+<button id="p-csv" type="button" style="display:none;margin-top:14px;background:#fff;color:#C93279;border:1px solid #C93279;padding:10px 20px;border-radius:999px;font:14px Jost,sans-serif;cursor:pointer">Descargar lista de novedades (Excel)</button><p id="p-msg" style="color:#5E4B55;font-size:14px"></p><div id="p-lista"></div></section>
 <script>
 (function(){
 var f=function(n){return '$'+Number(n).toLocaleString('es-CO').replace(/,/g,'.')};
 var color={pagado:'#1F7A4D',pendiente:'#9A6B00',rechazado:'#B0223F',vencido:'#6E5A64'};
 document.getElementById('p-form').addEventListener('submit',function(e){e.preventDefault();
  fetch('/api/pedidos',{headers:{'x-clave':document.getElementById('p-clave').value},cache:'no-store'}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})}).then(function(d){
-  document.getElementById('p-msg').textContent=d.pedidos.length+' pedidos'+(d.persistente?'':' · ojo: el inventario no está conectado a la base de datos');
+  window.__ffp=d.pedidos;document.getElementById('p-csv').style.display='inline-block';document.getElementById('p-msg').textContent=d.pedidos.length+' pedidos'+(d.persistente?'':' · ojo: el inventario no está conectado a la base de datos');
   document.getElementById('p-lista').innerHTML=d.pedidos.map(function(p){var c=p.cliente;return '<div style="background:#fff;padding:16px 20px;margin:12px 0;box-shadow:0 4px 12px rgba(60,20,40,.08)"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>'+p.id+'</b><span style="color:'+color[p.estado]+';font-weight:500">'+p.estado+'</span><span>'+new Date(p.creado).toLocaleString('es-CO')+'</span><b>'+f(p.total)+'</b></div>'+
    '<div style="font-size:14px;margin-top:6px">'+p.items.map(function(i){return i.cantidad+' × '+i.nombre+' · '+i.talla}).join('<br>')+'</div>'+
-   '<div style="font-size:13px;color:#5E4B55;margin-top:6px">'+c.nombre+' · '+c.tipoDoc+' '+c.documento+' · '+c.celular+' · '+c.correo+'<br>'+c.direccion+(c.detalle?', '+c.detalle:'')+' · '+c.ciudad+', '+c.departamento+(c.notas?'<br>Notas: '+c.notas:'')+'</div></div>'}).join('')
+   '<div style="font-size:13px;color:#5E4B55;margin-top:6px">'+c.nombre+' · '+c.tipoDoc+' '+c.documento+' · '+c.celular+' · '+c.correo+'<br>'+c.direccion+(c.detalle?', '+c.detalle:'')+' · '+c.ciudad+', '+c.departamento+(c.notas?'<br>Notas: '+c.notas:'')+(c.novedades?'<br><span style="color:#C93279">✓ Quiere recibir novedades y descuentos</span>':'')+'</div></div>'}).join('')
  }).catch(function(e){document.getElementById('p-msg').textContent=e.message||'No se pudo cargar'})});
+document.getElementById('p-csv').addEventListener('click',function(){
+ var vistos={},filas=[['Nombre','Correo','Celular','Ciudad','Primera compra','Pedidos pagados']];
+ (window.__ffp||[]).slice().reverse().forEach(function(p){var c=p.cliente;if(!c||!c.novedades||p.estado!=='pagado')return;var k=c.correo.toLowerCase();
+  if(vistos[k]){vistos[k][5]++;return}var f=[c.nombre,c.correo,c.celular,c.ciudad,new Date(p.creado).toLocaleDateString('es-CO'),1];vistos[k]=f;filas.push(f)});
+ var csv=filas.map(function(f){return f.map(function(v){v=String(v);return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='fierayflora-novedades.csv';document.body.appendChild(a);a.click();a.remove();
+});
+
 })();
 </script>
 
