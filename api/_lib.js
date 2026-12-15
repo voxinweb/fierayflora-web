@@ -14,7 +14,8 @@ export const CATALOGO = {
 export const TALLAS = ['S', 'M', 'L', 'XL'];
 // Primera producción: 2 S, 2 M, 2 L y 1 XL de cada pijama (claude/inventario-pijamas.md)
 export const STOCK_INICIAL = { S: 2, M: 2, L: 2, XL: 1 };
-export const ENVIO_BOGOTA = 9000, ENVIO_RESTO = 16000, ENVIO_GRATIS_DESDE = 299000;
+export const ENVIO_BOGOTA = 12000, ENVIO_RESTO = 20000, ENVIO_GRATIS_DESDE = 299000;
+// Tarifa para paquetes de 1 o 2 pijamas; desde 3 el pedido siempre pasa de ENVIO_GRATIS_DESDE.
 export const RESERVA_MIN = 30; // minutos que se aparta una pijama mientras la clienta paga
 
 export function envio(subtotal, ciudad) {
