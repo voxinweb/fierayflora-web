@@ -106,7 +106,46 @@ export async function cerrar(p, estado) {
   else return p;
   p.cerrado = Date.now();
   await guardarPedido(p);
+  if (p.estado === 'pagado') await avisarVenta(p).catch(() => {});
   return p;
+}
+
+// ---------- Aviso de cada venta pagada: WhatsApp (CallMeBot) y correo (Resend)
+const AVISO_WHATSAPP = process.env.AVISO_WHATSAPP || '+573144733088';
+const AVISO_CORREO = process.env.AVISO_CORREO || 'fierayflora@gmail.com';
+const pesos = n => '$' + Number(n).toLocaleString('es-CO').replace(/,/g, '.');
+export async function avisarVenta(p) {
+  // Una sola vez por pedido, aunque Bold y la página de gracias lo confirmen al tiempo
+  const [ok] = await cmd(['SET', 'ff:avisado:' + p.id, '1', 'NX']);
+  if (!ok) return;
+  const c = p.cliente;
+  const lineas = p.items.map(i => `${i.cantidad} × ${i.nombre} — talla ${i.talla}`);
+  const texto = [
+    '🛍️ *Nueva venta en Fiera y Flora*', ...lineas,
+    `Total: ${pesos(p.total)} (envío ${p.envio ? pesos(p.envio) : 'gratis'})`,
+    `${c.nombre} · ${c.celular} · ${c.correo}`,
+    `${c.direccion}${c.detalle ? ', ' + c.detalle : ''} · ${c.ciudad}, ${c.departamento}`,
+    c.notas ? 'Notas: ' + c.notas : '', c.novedades ? 'Quiere recibir novedades' : '',
+    `Pedido ${p.id} · fierayflora.com/pedidos`,
+  ].filter(Boolean).join('\n');
+  const tareas = [];
+  if (process.env.CALLMEBOT_APIKEY) {
+    const u = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(AVISO_WHATSAPP) +
+      '&text=' + encodeURIComponent(texto) + '&apikey=' + encodeURIComponent(process.env.CALLMEBOT_APIKEY);
+    tareas.push(fetch(u, { signal: AbortSignal.timeout(8000) }));
+  }
+  if (process.env.RESEND_API_KEY) {
+    tareas.push(fetch('https://api.resend.com/emails', {
+      method: 'POST', signal: AbortSignal.timeout(8000),
+      headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: 'Fiera y Flora <onboarding@resend.dev>', to: [AVISO_CORREO],
+        subject: `Nueva venta: ${pesos(p.total)} · ${c.nombre}`,
+        text: texto.replace(/\*/g, ''),
+      }),
+    }));
+  }
+  await Promise.allSettled(tareas);
 }
 // Pedidos sin pagar de hace más de RESERVA_MIN: se consulta Bold y, si no se pagaron, se liberan
 export async function barrer() {
