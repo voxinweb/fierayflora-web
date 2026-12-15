@@ -98,7 +98,7 @@ html{scroll-behavior:smooth}
 <div style="display:flex;justify-content:space-between;margin-top:4px"><span>Envío</span><span id="ff-envio"></span></div>
 <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:19px;font-weight:500"><span>Total</span><span id="ff-total"></span></div>
 </div>
-<p style="margin:12px 0 0;font-size:12px;color:#5E4B55">Envío $12.000 en Bogotá y $20.000 al resto del país (el envío depende del destino y del peso del paquete); gratis desde $299.000. Sale en 1 a 2 días hábiles.</p>
+<p style="margin:12px 0 0;font-size:12px;color:#5E4B55">Envío $12.000 en Bogotá y $15.000 al resto del país (el envío depende del destino y del peso del paquete); gratis desde $299.000. Sale en 1 a 2 días hábiles.</p>
 </aside></div></section>
 <script>
 (function(){
@@ -107,7 +107,7 @@ function ok(){
  var CAT=window.FF_CATALOGO,f=T.fmt,bolsa=T.leer();
  if(!bolsa.length){document.getElementById('ff-pagar').innerHTML='<p style="position:relative;background:#FFFFFF;padding:28px 30px;box-shadow:0 8px 20px rgba(60,20,40,0.1)">Tu bolsa está vacía. <a href="/#pijamas" style="color:#C93279;text-decoration:underline">Ver las pijamas</a></p>';return}
  document.getElementById('ff-resumen').innerHTML=bolsa.map(function(i){var p=CAT[i.slug];return '<div style="display:flex;gap:12px;align-items:center;margin:8px 0"><img src="'+p.img+'" alt="" style="width:54px;height:68px;object-fit:cover"><div style="flex:1;font-size:14px"><div style="font-family:Bodoni Moda,serif;font-size:16px">'+p.nombre+'</div>Talla '+i.talla+' · '+i.cantidad+(i.cantidad>1?' unidades':' unidad')+'</div><div>'+f(p.precio*i.cantidad)+'</div></div>'}).join('');
- function totales(){var s=T.subtotal(),c=(document.getElementById('ciudad').value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();var e=s>=299000?0:(c.indexOf('bogota')===0?12000:(c?20000:null));
+ function totales(){var s=T.subtotal(),c=(document.getElementById('ciudad').value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();var e=s>=299000?0:(c.indexOf('bogota')===0?12000:(c?15000:null));
   document.getElementById('ff-subtotal').textContent=f(s);document.getElementById('ff-envio').textContent=e===0?'Gratis':(e===null?'según la ciudad':f(e));document.getElementById('ff-total').textContent=f(s+(e||0))}
  totales();document.getElementById('ciudad').addEventListener('input',totales);
  (T.config||Promise.resolve({})).then(function(cf){if(!cf.pagos){document.getElementById('ff-pronto').hidden=false;var b=document.getElementById('ff-boton');b.disabled=true;b.style.opacity='0.5';b.style.cursor='not-allowed'}});
