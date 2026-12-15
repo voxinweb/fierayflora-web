@@ -24,6 +24,7 @@ export default async function handler(req, res) {
     documento: limpio(c.documento, 20).replace(/[^\dA-Za-z]/g, ''), tipoDoc: ['CC', 'CE', 'PP', 'NIT'].includes(c.tipoDoc) ? c.tipoDoc : 'CC',
     direccion: limpio(c.direccion, 140), detalle: limpio(c.detalle, 100), ciudad: limpio(c.ciudad, 60), departamento: limpio(c.departamento, 60),
     notas: limpio(c.notas, 300),
+    novedades: c.novedades === true,
   };
   if (!cliente.nombre || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cliente.correo) || cliente.celular.length < 7 || !cliente.direccion || !cliente.ciudad || !cliente.departamento)
     return json(res, 400, { error: 'Revisa tus datos de envío: falta alguno.' });
