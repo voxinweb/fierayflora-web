@@ -466,5 +466,7 @@ document.querySelectorAll('.v-desk,.v-movil').forEach(function(v){
 })();
 </script>
 
+<style>html,body{overflow-x:hidden}.v-movil{overflow:hidden}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script>(function(){function fit(){var w=document.documentElement.clientWidth;document.querySelectorAll('.v-movil>.papel').forEach(function(p){p.style.zoom=(w<=820&&w!==390)?String(w/390):''})}fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit)})();</script>
 </body>
 </html>
