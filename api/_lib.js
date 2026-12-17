@@ -19,9 +19,10 @@ export const ENVIO_BOGOTA = 12000, ENVIO_RESTO = 15000, ENVIO_GRATIS_DESDE = 299
 export const RESERVA_MIN = 30; // minutos que se aparta una pijama mientras la clienta paga
 
 export function envio(subtotal, ciudad) {
-  if (subtotal >= ENVIO_GRATIS_DESDE) return 0;
+  // Gratis desde ENVIO_GRATIS_DESDE solo en Bogotá (Carolina, 17 dic); el resto del país siempre paga ENVIO_RESTO
   const c = (ciudad || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-  return c.startsWith('bogota') ? ENVIO_BOGOTA : ENVIO_RESTO;
+  if (c.startsWith('bogota')) return subtotal >= ENVIO_GRATIS_DESDE ? 0 : ENVIO_BOGOTA;
+  return ENVIO_RESTO;
 }
 
 // ---------- almacenamiento
