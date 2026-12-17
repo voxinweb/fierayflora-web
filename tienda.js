@@ -79,12 +79,26 @@
       var t = b.children[0].textContent.trim(), n = disponible(P.slug, t), s = b.children[1];
       if (!s) return;
       s.textContent = n <= 0 ? 'agotada' : n === 1 ? 'la última' : 'quedan ' + n;
-      b.disabled = n <= 0; b.style.opacity = n <= 0 ? '0.45' : ''; b.style.cursor = n <= 0 ? 'not-allowed' : '';
+      b.disabled = n <= 0; b.setAttribute('data-ff-n', n);
     });
+    colorTallas();
     // si la talla marcada se agotó, se marca la primera que quede
     document.querySelectorAll('[role=group][aria-label=Talla]').forEach(function (g) {
       var on = g.querySelector('[aria-pressed=true]');
       if (on && on.disabled) { var libre = g.querySelector('button:not([disabled])'); if (libre) libre.click(); }
+    });
+  }
+  // el color del texto de cada talla (agotada / quedan) se repinta al marcar otra talla
+  function colorTallas() {
+    document.querySelectorAll('[role=group][aria-label=Talla]').forEach(function (g) {
+      if (!g.ffColor) { g.ffColor = true; g.addEventListener('click', function () { setTimeout(colorTallas, 0); }); }
+      g.querySelectorAll('button').forEach(function (b) {
+        var s = b.children[1], n = +b.getAttribute('data-ff-n'); if (!s || !b.hasAttribute('data-ff-n')) return;
+        var on = b.getAttribute('aria-pressed') === 'true';
+        s.style.color = on ? '#FFFFFF' : n <= 0 ? '#6E5A64' : n === 1 ? '#C93279' : '#5E4B55';
+        s.style.fontWeight = !on && n === 1 ? '500' : '';
+        b.style.opacity = n <= 0 ? '0.55' : ''; b.style.cursor = n <= 0 ? 'not-allowed' : '';
+      });
     });
   }
   function pintarBotonesCompra() {
