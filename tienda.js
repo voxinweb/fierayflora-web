@@ -54,7 +54,7 @@
         '<div class="ff-cant"><button type="button" data-menos data-i="' + n + '" aria-label="Quitar una">−</button><b>' + i.cantidad + '</b><button type="button" data-mas data-i="' + n + '" aria-label="Agregar una">+</button><button type="button" class="ff-quitar" data-quitar data-i="' + n + '">Quitar</button></div></div></div>';
     }).join('');
     var s = subtotal(), falta = 299000 - s;
-    pie.innerHTML = '<p class="ff-nota">' + (falta > 0 ? 'Te faltan ' + fmt(falta) + ' para el envío gratis' : '¡Tu envío es gratis!') + '</p>' +
+    pie.innerHTML = '<p class="ff-nota">' + (falta > 0 ? 'Te faltan ' + fmt(falta) + ' para el envío gratis en Bogotá' : '¡Envío gratis si es en Bogotá!') + '</p>' +
       '<div class="ff-sub"><span>Subtotal</span><b>' + fmt(s) + '</b></div><a class="ff-pagar" href="/pagar">Ir a pagar</a><p class="ff-medios">Tarjeta, PSE y Nequi</p>';
   }
   function pintarContador() { document.querySelectorAll('[data-ff-contador]').forEach(function (e) { e.textContent = cuenta(); e.hidden = !cuenta(); }); }
@@ -95,7 +95,7 @@
       b.textContent = b.textContent.indexOf('·') > -1 ? 'Agregar a la bolsa · ' + P.precio : 'Agregar a la bolsa';
     });
     document.querySelectorAll('div').forEach(function (d) { if (d.children.length === 0 && /Pide por Instagram/.test(d.textContent)) d.textContent = d.textContent.replace('Pide por Instagram o por correo', 'Paga con tarjeta, PSE o Nequi').replace('Pide por Instagram', 'Tarjeta, PSE o Nequi'); });
-    document.querySelectorAll('[data-nota-pedido]').forEach(function (p) { p.textContent = 'Paga con tarjeta, PSE o Nequi. Envío gratis desde $299.000.'; });
+    document.querySelectorAll('[data-nota-pedido]').forEach(function (p) { p.textContent = 'Paga con tarjeta, PSE o Nequi. Envío gratis en Bogotá desde $299.000.'; });
   }
 
   T.cargarStock = function () {
