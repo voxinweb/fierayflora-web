@@ -51,3 +51,4 @@
 .ff-barra-wa{flex:0 0 auto;width:48px;height:48px;border:1.5px solid #25D366;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#fff}
 .ff-barra button{flex:0 0 auto;background:#C93279;color:#FFFFFF;padding:14px 20px;border-radius:999px;font-weight:500;font-size:15px}
 .ff-item .ff-incluye{display:block;font-size:12px;color:#C93279}
+.ff-medidas .ff-medidas-nota{margin:8px 0 0;font-size:12px;color:#6E5A64}
