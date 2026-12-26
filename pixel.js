@@ -1,6 +1,6 @@
 /* Píxel de Meta de Fiera y Flora (conjunto de datos "Fiera y Flora - Tienda web").
    Eventos: PageView en todas las páginas, ViewContent en cada pijama, AddToCart al agregar a la bolsa,
-   InitiateCheckout en /pagar y Purchase en /gracias cuando Bold confirma el pago. */
+   InitiateCheckout en /pagar, Contact al tocar WhatsApp y Purchase en /gracias cuando Bold confirma el pago. */
 (function () {
   var PIXEL = '914034325106686';
   !function (f, b, e, v, n, t, s) {
@@ -20,6 +20,12 @@
     return { value: valor, currency: 'COP', content_ids: ids, content_type: 'product', num_items: n };
   }
   function listo(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+
+  // Tocar un botón de WhatsApp (sin datos personales)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-wa]'); if (!a) return;
+    fbq('track', 'Contact', { content_name: (window.PRODUCTO && window.PRODUCTO.nombre) || document.title });
+  }, true);
 
   listo(function () {
     // Ver una pijama

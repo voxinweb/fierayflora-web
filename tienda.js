@@ -50,7 +50,7 @@
     if (!T.bolsa.length) { lista.innerHTML = '<p class="ff-vacia">Tu bolsa está vacía.<br><a href="/#pijamas">Ver las pijamas</a></p>'; pie.innerHTML = ''; return; }
     lista.innerHTML = T.bolsa.map(function (i, n) {
       var p = CAT[i.slug];
-      return '<div class="ff-item"><img src="' + p.img + '" alt=""><div><a href="/pijamas/' + i.slug + '">' + p.nombre + '</a><span>Talla ' + i.talla + ' · ' + fmt(p.precio) + '</span>' +
+      return '<div class="ff-item"><img src="' + p.img + '" alt=""><div><a href="/pijamas/' + i.slug + '">' + p.nombre + '</a><span>Talla ' + i.talla + ' · ' + fmt(p.precio) + '</span><span class="ff-incluye">Incluye cubreojos y bamba de regalo.</span>' +
         '<div class="ff-cant"><button type="button" data-menos data-i="' + n + '" aria-label="Quitar una">−</button><b>' + i.cantidad + '</b><button type="button" data-mas data-i="' + n + '" aria-label="Agregar una">+</button><button type="button" class="ff-quitar" data-quitar data-i="' + n + '">Quitar</button></div></div></div>';
     }).join('');
     var s = subtotal(), falta = 299000 - s;
@@ -78,7 +78,7 @@
     document.querySelectorAll('[role=group][aria-label=Talla] button').forEach(function (b) {
       var t = b.children[0].textContent.trim(), n = disponible(P.slug, t), s = b.children[1];
       if (!s) return;
-      s.textContent = n <= 0 ? 'agotada' : n === 1 ? 'la última' : 'quedan ' + n;
+      s.textContent = n <= 0 ? 'agotada' : n === 1 ? 'la última' : 'disponible';
       b.disabled = n <= 0; b.setAttribute('data-ff-n', n);
     });
     colorTallas();
@@ -88,7 +88,7 @@
       if (on && on.disabled) { var libre = g.querySelector('button:not([disabled])'); if (libre) libre.click(); }
     });
   }
-  // el color del texto de cada talla (agotada / quedan) se repinta al marcar otra talla
+  // el color del texto de cada talla (agotada / disponible) se repinta al marcar otra talla
   function colorTallas() {
     document.querySelectorAll('[role=group][aria-label=Talla]').forEach(function (g) {
       if (!g.ffColor) { g.ffColor = true; g.addEventListener('click', function () { setTimeout(colorTallas, 0); }); }

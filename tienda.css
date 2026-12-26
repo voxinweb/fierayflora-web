@@ -22,3 +22,32 @@
 .ff-pagar{display:block;text-align:center;background:#C93279;color:#fff!important;padding:16px;border-radius:999px;font-weight:500;box-shadow:0 4px 0 #8E2A5A}
 .ff-medios{margin:10px 0 0;text-align:center;font-size:12px;color:#5E4B55}
 .ff-vacia{text-align:center;margin-top:40px;color:#5E4B55}.ff-vacia a{color:#C93279;text-decoration:underline}
+
+/* 26 dic: WhatsApp, regalo, medidas, fotos con el dedo y barra fija de celular */
+.ff-wa{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border:1.5px solid #25D366;border-radius:999px;background:#FFFFFF;color:#2B1E24!important;font:500 15px/1.2 Jost,sans-serif}
+.ff-wa:hover{background:#F2FBF5}
+.ff-regalo{margin:10px 0 0;padding:8px 12px;background:#FFFFFF;border-left:3px solid #C93279;font-size:14px;color:#2B1E24}
+.v-movil .ff-regalo{font-size:13px}
+.ff-ver-medidas{font-size:13px;color:#C93279;text-decoration:underline;padding:6px 0}
+.ff-medidas{margin:12px 0 0;padding:12px 14px;background:#FFFFFF;box-shadow:0 4px 12px rgba(60,20,40,0.08)}
+.ff-medidas p{margin:0 0 8px;font-size:13px;color:#5E4B55}
+.ff-medidas table{width:100%;border-collapse:collapse;font-size:13px}
+.ff-medidas th,.ff-medidas td{padding:6px 4px;border-bottom:1px solid #F6C6D9;text-align:center;font-weight:400}
+.ff-medidas thead th{font-weight:500;color:#C93279}
+.ff-medidas tbody th{text-align:left;color:#5E4B55}
+.ff-carrusel{position:relative;background:#FFFFFF;padding:8px;box-shadow:0 6px 16px rgba(60,20,40,0.12)}
+.ff-cinta{position:absolute;top:-10px;left:50%;margin-left:-42px;width:84px;height:22px;background:rgba(246,198,217,0.9);transform:rotate(-3deg);z-index:2}
+.ff-fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ff-fotos::-webkit-scrollbar{display:none}
+.ff-fotos img{flex:0 0 100%;width:100%;aspect-ratio:4 / 5;object-fit:cover;display:block;scroll-snap-align:center}
+.ff-etiqueta{position:absolute;right:-6px;top:22px;background:#C93279;color:#FFFFFF;font-family:'Caveat',cursive;font-size:21px;padding:0 10px;transform:rotate(5deg)}
+.ff-puntos{display:flex;justify-content:center;gap:7px;margin-top:10px}
+.ff-puntos i{width:7px;height:7px;border-radius:50%;background:#F6C6D9}
+.ff-puntos i.on{background:#C93279}
+.ff-barra{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#FFFFFF;border-top:1px solid #F6C6D9;display:flex;align-items:center;gap:10px;box-shadow:0 -6px 16px rgba(60,20,40,0.08);font-family:Jost,sans-serif}
+.ff-barra-info{flex:1;min-width:0}
+.ff-barra-info div{font-size:12px;color:#5E4B55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ff-barra-info b{font-size:16px;font-weight:500}
+.ff-barra-wa{flex:0 0 auto;width:48px;height:48px;border:1.5px solid #25D366;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#fff}
+.ff-barra button{flex:0 0 auto;background:#C93279;color:#FFFFFF;padding:14px 20px;border-radius:999px;font-weight:500;font-size:15px}
+.ff-item .ff-incluye{display:block;font-size:12px;color:#C93279}
